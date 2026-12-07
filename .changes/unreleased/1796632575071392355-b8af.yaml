@@ -1,0 +1,3 @@
+kind: 'Changed'
+body: 'trimmed `AGENTS.md` of build keystrokes, the `Clear.bat` description, the form-creation note, and the Windows-only note that the source already states, and aligned `.github/copilot-instructions.md` with its ban on refactors and its encoding-preserving edit rule for `.pas` files'
+time: '2026-12-07T08:36:15.071324364Z'

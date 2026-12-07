@@ -9,12 +9,10 @@ Evil Mail is a bulk email sender written in Object Pascal (Delphi 7), discontinu
 ## Build / test
 
 - No build, test, or lint tooling runs here — there is nothing to execute locally. CI is three GitHub Actions callers that delegate to `rios0rios0/pipelines` reusable workflows and touch no Delphi code: `.github/workflows/claude-review.yaml` and `claude-mention.yaml`, plus `checks.yaml`, which runs the shared `quality:basic-checks` gate (rebase status and the changelog-fragment rule) on pull requests to `main`. Don't add commands that can't be run here.
-- Compilation requires Windows + Borland Delphi 7 (or compatible RAD Studio) with Indy 9 installed. Open `EM.dpr`, compile with `Ctrl+F9` or build-and-run with `F9`.
-- `Clear.bat` deletes Delphi build artifacts (`*.dcu`, `*.dsk`, `*.cfg`, etc.) from the working directory.
+- Compilation requires Windows + Borland Delphi 7 (or compatible RAD Studio) with Indy 9 installed; the project file is `EM.dpr`.
 
 ## Architecture invariants
 
-- `EM.dpr` creates both forms at startup: `TForm1` (`UEM.pas`, main window) and `TForm2` (`UEMP.pas`, HTML preview).
 - `UEM.pas` links the embedded OpenSSL DLLs via `{$R Resources\Dlls.res}`. On first run, `FormCreate` extracts `libeay32.dll` / `ssleay32.dll` to `C:\Windows\System32\` if absent — a non-obvious, privileged side effect, not a build-time dependency.
 - HTML preview couples the two forms through a file on disk, not memory: `btnvisuhtmlClick` writes the memo to `Preview.HTML` in the current dir, then `TForm2.FormShow` points the `TWebBrowser` at that path. Changing one path breaks the other.
 - The send loop (`btnenviarmsgClick`) connects and disconnects `TIdSMTP` once per recipient and swallows per-send failures into the status bar rather than aborting.
@@ -24,7 +22,7 @@ Evil Mail is a bulk email sender written in Object Pascal (Delphi 7), discontinu
 
 - UI strings are Brazilian Portuguese. Do not translate them.
 - `.pas` sources are ANSI (Windows-1252) encoded. Tools that decode them as UTF-8 show `�` in Portuguese literals such as `Informação`; the bytes are correct. Don't re-encode to UTF-8, and edit these files only with a method that preserves the encoding — UTF-8-only editors refuse or corrupt them.
-- Windows-only Win32: file paths, DLL handling, and `WinInet`/`TWebBrowser` usage are all Windows-specific. `Resources/Dlls.res` is a compiled binary resource and cannot be edited as text.
+- `Resources/Dlls.res` is a compiled binary resource and cannot be edited as text.
 
 <!-- chlog:start -->
 ## Changelog (chlog) — MANDATORY
