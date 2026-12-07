@@ -118,11 +118,11 @@ Because this project is archived and no longer maintained, there is no active de
 ## Notes for AI Assistants
 
 - This is a **Windows-only Win32 application**; all file paths, DLL handling, and UI controls are Windows-specific
-- The project is **discontinued** – avoid suggesting feature additions or library upgrades
+- The project is **discontinued** – avoid suggesting feature additions, refactors, or library upgrades
 - The source code contains **Brazilian Portuguese** UI strings; do not translate them
 - The `Resources/Dlls.res` file is a binary compiled resource – it cannot be edited as plain text
 - OpenSSL DLLs (`libeay32.dll`, `ssleay32.dll`) in the `Resources/` folder are **legacy versions** bundled for historical compatibility only
-- `.pas` sources are ANSI (Windows-1252) encoded; `�` in Portuguese literals is a UTF-8 display artifact, not a bug. Do not re-encode them to UTF-8
+- `.pas` sources are ANSI (Windows-1252) encoded; `�` in Portuguese literals is a UTF-8 display artifact, not a bug. Do not re-encode them to UTF-8, and edit them only with a method that preserves the encoding — UTF-8-only editors refuse or corrupt them
 - The HTML preview couples the two forms through the `Preview.HTML` file path; changing it in one unit breaks the other
 - The `ContentType := 'text/plain'` then `'text/HTML'` sequence around `Body.Text` in the send loop is intentional Indy 9 behavior; do not simplify it
 
