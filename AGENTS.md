@@ -8,7 +8,7 @@ Evil Mail is a bulk email sender written in Object Pascal (Delphi 7), discontinu
 
 ## Build / test
 
-- No build, test, or lint tooling runs here — there is nothing to execute locally. CI is three GitHub Actions callers that delegate to `rios0rios0/pipelines` reusable workflows and touch no Delphi code: `.github/workflows/claude-review.yaml` and `claude-mention.yaml`, plus `checks.yaml`, which runs the shared `quality:basic-checks` gate (rebase status and the changelog-fragment rule) on pull requests to `main`. Don't add commands that can't be run here.
+- No build, test, or lint tooling runs here; the only local command is `chlog`, for changelog fragments (see the Changelog section below). CI is three GitHub Actions callers that delegate to `rios0rios0/pipelines` reusable workflows and touch no Delphi code: `.github/workflows/claude-review.yaml` and `claude-mention.yaml`, plus `checks.yaml`, which runs the shared `quality:basic-checks` gate (rebase status and the changelog-fragment rule) on pull requests to `main`. Don't add commands that can't be run here.
 - Compilation requires Windows + Borland Delphi 7 (or compatible RAD Studio) with Indy 9 installed; the project file is `EM.dpr`.
 
 ## Architecture invariants
