@@ -11,6 +11,7 @@ evil-mail/
 ├── .changes/
 │   └── unreleased/               # chlog fragments awaiting the next release
 ├── .github/
+│   ├── CODEOWNERS                # @rios0rios0 owns every path; code-owner review required on main
 │   ├── copilot-instructions.md   # This file
 │   ├── skills/
 │   │   └── code-review/
